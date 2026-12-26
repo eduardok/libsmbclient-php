@@ -1204,8 +1204,11 @@ PHP_FUNCTION(smbclient_read)
 	}
 #if PHP_MAJOR_VERSION >= 7
 	zend_string *buf = zend_string_alloc(count, 0);
+	ssize_t nbytes;
 
-	if ((ZSTR_LEN(buf) = smbc_read(state->ctx, file, ZSTR_VAL(buf), count)) >= 0) {
+	if ((nbytes = smbc_read(state->ctx, file, ZSTR_VAL(buf), count)) >= 0) {
+		ZSTR_LEN(buf) = nbytes;
+		ZSTR_VAL(buf)[nbytes] = '\0';
 		RETURN_STR(buf);
 	}
 	zend_string_release(buf);
