@@ -41,4 +41,14 @@ class ReadTest extends PHPUnit_Framework_TestCase
 		$this->assertEmpty($tmp);
 		$this->assertEquals($this->testdata, $data);
 	}
+
+	public function
+	testReadWriteOnly()
+	{
+		$state = smbclient_state_new();
+		smbclient_state_init($state, null, SMB_USER, SMB_PASS);
+		$file = smbclient_open($state, $this->testuri, 'w');
+		$this->assertTrue(is_resource($file));
+		$this->assertFalse(@smbclient_read($state, $file, 42));
+	}
 }
